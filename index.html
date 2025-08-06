@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, user-scalable=no">
+    <title>Yaswanth Tekupudi - AI-Augmented Creative Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    .scrollbar-thin::-webkit-scrollbar {
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 255, 255, 0.3);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .animate-spin-slow {
+            animation: spin 3s linear infinite;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
+            to { box-shadow: 0 0 30px rgba(0, 255, 255, 0.6); }
+        }
+        
+        .holographic {
+            background: linear-gradient(
+                45deg,
+                rgba(0, 255, 255, 0.1) 0%,
+                rgba(255, 0, 255, 0.1) 25%,
+                rgba(255, 255, 0, 0.1) 50%,
+                rgba(0, 255, 255, 0.1) 75%,
+                rgba(255, 0, 255, 0.1) 100%
+            );
+            background-size: 400% 400%;
+            animation: holographic 4s ease-in-out infinite;
+        }
+        
+        @keyframes holographic {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid rgba(75, 85, 99, 0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            transform: translateY(-5px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #00ffff, #8b5cf6);
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #00cccc, #7c3aed);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.3);
+        }
+        
+        .skill-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .skill-card.active {
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+        
+        .project-metric {
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideIn 0.6s ease forwards;
+        }
+        
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #111111;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #00ffff, #ff00ff);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #00cccc, #cc00cc);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 2px solid #00ffff;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #00ffff; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="fixed inset-0 z-0">
+        <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black"></div>
+        <div class="absolute top-20 left-20 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute top-60 right-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-20 left-1/2 w-72 h-72 bg-pink-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative z-10 min-h-screen flex items-center justify-center px-6">
+        <div class="text-center max-w-4xl mx-auto">
+            <!-- Morphing AI Logo -->
+            <div class="mb-8 fade-in">
+                <div class="relative w-32 h-32 mx-auto mb-8">
+                    <div class="absolute inset-0 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 rounded-full animate-spin-slow opacity-75 blur-sm"></div>
+                    <div class="relative w-full h-full bg-black rounded-full flex items-center justify-center border border-cyan-400/50 animate-glow">
+                        <i class="fas fa-brain text-4xl text-cyan-400 animate-pulse"></i>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 gradient-text fade-in" style="animation-delay: 0.2s;">
+                Yaswanth Tekupudi
+            </h1>
+
+            <p class="text-2xl md:text-3xl mb-8 text-gray-300 font-light fade-in" style="animation-delay: 0.4s;">
+                More Than Just a Developer...
+            </p>
+
+            <p class="text-lg md:text-xl mb-12 text-gray-400 max-w-2xl mx-auto leading-relaxed fade-in" style="animation-delay: 0.6s;">
+                I’m Yashwanth — an AI-augmented creative developer at Netmaxin and the visionary behind Elyqra Muse. I build bleeding-edge digital products and bold fashion statements
+            </p>
+
+            <div class="fade-in" style="animation-delay: 0.8s;">
+                <button onclick="scrollToSection('projects')" class="btn-primary text-white px-8 py-4 text-lg font-semibold rounded-full shadow-lg">
+                    Explore My Work
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 fade-in" style="animation-delay: 1.2s;">
+                <i class="fas fa-chevron-down text-2xl text-cyan-400 animate-bounce"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative z-10 py-20 px-6">
+<!-- Neon-Framed Floating Portraits (3 Side-by-Side) -->
+<div class="flex flex-col md:flex-row justify-center items-center gap-6 mt-10 fade-in flex-wrap">
+  
+  <!-- Photo 1 -->
+  <div class="w-64 rounded-2xl overflow-hidden border-4 border-cyan-400/30 shadow-[0_0_40px_rgba(0,255,255,0.1)] hover:shadow-cyan-500 transition-all duration-500">
+    <img src="IMG_1549.JPG" alt="Yashwanth at Work" class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-300">
+  </div>
+
+  <!-- Photo 2 -->
+  <div class="w-64 rounded-2xl overflow-hidden border-4 border-purple-400/30 shadow-[0_0_40px_rgba(150,100,255,0.1)] hover:shadow-purple-500 transition-all duration-500">
+    <img src="Picsart_25-08-03_18-39-21-267.jpg" alt="Elyqra Studio" class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-300">
+  </div>
+
+  <!-- Photo 3 -->
+  <div class="w-64 rounded-2xl overflow-hidden border-4 border-pink-400/30 shadow-[0_0_40px_rgba(255,100,150,0.1)] hover:shadow-pink-500 transition-all duration-500">
+    <img src="IMG_3127.JPG" alt="Side Project" class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-300">
+  </div>
+
+</div>
+
+
+
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-bold mb-6 gradient-text">About Me</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 fade-in">
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        By day, I lead innovation at Netmaxin, where I engineer intelligent digital ecosystems. By night, I shape culture through Elyqra Muse, my clothing brand built on stories, street, and subconscious vibes.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        I  live at the intersection of tech and trend — equally obsessed with neural networks and typography, backends and branding. Whether it’s designing a CRM, optimizing AI workflows, or launching a limited fashion drop, I approach everything with curiosity, precision, and edge.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-3 py-1 border border-cyan-400 text-cyan-400 rounded-full text-sm hover:bg-cyan-400/10 transition-colors">A Dual Creator in Code & Culture</span>
+                        <span class="px-3 py-1 border border-purple-400 text-purple-400 rounded-full text-sm hover:bg-purple-400/10 transition-colors">Streetwear With a Soul</span>
+                        <span class="px-3 py-1 border border-pink-400 text-pink-400 rounded-full text-sm hover:bg-pink-400/10 transition-colors">Living Inside a Prototype</span>
+                    </div>
+                </div>
+
+                <div class="relative fade-in">
+                    <div class="card relative w-full h-96 rounded-2xl overflow-hidden p-8">
+                        <div class="absolute inset-0 holographic"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-center">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                                    <span class="text-green-400 font-mono">System Status: Online</span>
+                                </div>
+                                <div class="font-mono text-sm text-gray-400 space-y-1">
+                                    <div class="typing-animation">> Initializing AI systems...</div>
+                                    <div style="animation-delay: 1s;">> Compiling wearable philosophy...</div>
+                                    <div style="animation-delay: 2s;">> Ethical protocols: Active</div>
+                                    <div style="animation-delay: 3s;">> Innovation mode: Enabled</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative z-10 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">Featured Projects</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-purple-400 to-pink-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Project 1 -->
+                <div class="card rounded-2xl p-8 fade-in">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-white hover:text-cyan-400 transition-colors">🔁 Netmaxin: Internal AI CRM</h3>
+                            <p class="text-gray-300 mb-6 leading-relaxed">💥 Impact: Reduced lead friction by 40%, increased response rate 3x</p>
+
+                            <div class="space-y-4 mb-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="text-red-400 font-semibold">Before:</div>
+                                    <div class="text-gray-400">Manual lead tracking & scattered communication</div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="text-green-400 font-semibold">After:</div>
+                                    <div class="text-gray-300">Centralized pipeline with 3x faster response and +40% conversion</div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">React</span>
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">Node.js</span>
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">Google Sheets</span>
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">Whatsapp Cloud API</span>
+                            </div>
+
+                            <button class="border border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 bg-transparent px-4 py-2 rounded transition-colors">
+                                View Case Study
+                                <i class="fas fa-external-link-alt ml-2"></i>
+                            </button>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-lg font-semibold text-white mb-4">Key Results</h4>
+                            <div class="project-metric flex items-center gap-3">
+                                <div class="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                                <span class="text-gray-300">300% engagement increase</span>
+                            </div>
+                            <div class="project-metric flex items-center gap-3" style="animation-delay: 0.2s;">
+                                <div class="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                                <span class="text-gray-300">90%+ of follow-ups handled automatically</span>
+                            </div>
+                            <div class="project-metric flex items-center gap-3" style="animation-delay: 0.4s;">
+                                <div class="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                                <span class="text-gray-300">99.9% uptime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card rounded-2xl p-8 fade-in">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-white hover:text-cyan-400 transition-colors">👕 Elyqra Muse — Official Website & Brand System</h3>
+                            <p class="text-gray-300 mb-6 leading-relaxed">Crafted a fashion-forward website for Elyqra Muse with dynamic collections and branded storytelling.</p>
+
+                            <div class="space-y-4 mb-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="text-red-400 font-semibold">Before:</div>
+                                    <div class="text-gray-400">Static fashion presence with no digital storytelling.</div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="text-green-400 font-semibold">After:</div>
+                                    <div class="text-gray-300">Launched an interactive brand-first website with collection drops and motion UI.</div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">Wix Studio</span>
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">Figma</span>
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">Google Sheets</span>
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">React</span>
+                            </div>
+
+                            <button class="border border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 bg-transparent px-4 py-2 rounded transition-colors">
+                                View Case Study
+                                <i class="fas fa-external-link-alt ml-2"></i>
+                            </button>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-lg font-semibold text-white mb-4">Key Results</h4>
+                            <div class="project-metric flex items-center gap-3">
+                                <div class="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                                <span class="text-gray-300">Custom collection sections with drop-based launches</span>
+                            </div>
+                            <div class="project-metric flex items-center gap-3" style="animation-delay: 0.2s;">
+                                <div class="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                                <span class="text-gray-300">Lightweight CMS for content updates</span>
+                            </div>
+                            <div class="project-metric flex items-center gap-3" style="animation-delay: 0.4s;">
+                                <div class="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                                <span class="text-gray-300">Mobile-optimized shopping experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card rounded-2xl p-8 fade-in">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-white hover:text-cyan-400 transition-colors">🔐 Biometric Magnetic Door Lock System (IoT + Access Control)</h3>
+                            <p class="text-gray-300 mb-6 leading-relaxed">Built a fingerprint-controlled magnetic door lock system with a member access app.</p>
+
+                            <div class="space-y-4 mb-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="text-red-400 font-semibold">Before:</div>
+                                    <div class="text-gray-400">Manual door access with no tracking or remote control.</div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="text-green-400 font-semibold">After:</div>
+                                    <div class="text-gray-300">Built a smart fingerprint-based lock with a member-access app and real-time logs</div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">DS-K4H250S-Electric Lock</span>
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">IVMS</span>
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">MY-SQL</span>
+                                <span class="px-2 py-1 border border-purple-400/50 text-purple-400 rounded text-sm">FingerPrint Sensor</span>
+                            </div>
+
+                            <button class="border border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 bg-transparent px-4 py-2 rounded transition-colors">
+                                View Case Study
+                                <i class="fas fa-external-link-alt ml-2"></i>
+                            </button>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-lg font-semibold text-white mb-4">Key Results</h4>
+                            <div class="project-metric flex items-center gap-3">
+                                <div class="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                                <span class="text-gray-300">Fingerprint-based access</span>
+                            </div>
+                            <div class="project-metric flex items-center gap-3" style="animation-delay: 0.2s;">
+                                <div class="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                                <span class="text-gray-300">Admin Panel for member management</span>
+                            </div>
+                            <div class="project-metric flex items-center gap-3" style="animation-delay: 0.4s;">
+                                <div class="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                                <span class="text-gray-300">Log system for entry timestamps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills DNA Helix Section -->
+    <section id="skills" class="relative z-10 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-bold mb-6 bg-gradient-to-r from-green-400 to-cyan-500 bg-clip-text text-transparent">Skills DNA</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-green-400 to-cyan-500 mx-auto rounded-full"></div>
+                <p class="text-gray-400 mt-4">Click on each strand to explore micro-case studies</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="space-y-6">
+                    <!-- Skill 1 -->
+                    <div class="skill-card card rounded-2xl p-6 fade-in" onclick="toggleSkill(0)">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500">
+                                <i class="fas fa-brain text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Creative Direction</h3>
+                        </div>
+                        <div id="skill-0" class="skill-details hidden">
+                            <p class="text-gray-300 mb-3"> Merging fashion, philosophy, and storytelling into wearables</p>
+                            <span class="px-3 py-1 bg-gradient-to-r from-cyan-400 to-blue-500 text-white rounded-full text-sm">400% engagement boost</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2 -->
+                    <div class="skill-card card rounded-2xl p-6 fade-in ml-auto w-3/4" onclick="toggleSkill(1)">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-purple-400 to-pink-500">
+                                <i class="fas fa-code text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Full-Stack Web Development</h3>
+                        </div>
+                        <div id="skill-1" class="skill-details hidden">
+                            <p class="text-gray-300 mb-3">Created fully functional websites (Elyqra Muse, CRM dashboard) using modern stacks.</p>
+                            <span class="px-3 py-1 bg-gradient-to-r from-purple-400 to-pink-500 text-white rounded-full text-sm">85% bounce rate reduction</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3 -->
+                    <div class="skill-card card rounded-2xl p-6 fade-in" onclick="toggleSkill(2)">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-green-400 to-emerald-500">
+                                <i class="fas fa-shield-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Product Innovation</h3>
+                        </div>
+                        <div id="skill-2" class="skill-details hidden">
+                            <p class="text-gray-300 mb-3">Turning abstract business problems into scalable tech</p>
+                            <span class="px-3 py-1 bg-gradient-to-r from-green-400 to-emerald-500 text-white rounded-full text-sm">89% Success rate and quality products</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4 -->
+                    <div class="skill-card card rounded-2xl p-6 fade-in ml-auto w-3/4" onclick="toggleSkill(3)">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-orange-400 to-red-500">
+                                <i class="fas fa-universal-access text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Brand Architecture</h3>
+                        </div>
+                        <div id="skill-3" class="skill-details hidden">
+                            <p class="text-gray-300 mb-3"> Making brands that aren’t just seen — but felt</p>
+                            <span class="px-3 py-1 bg-gradient-to-r from-orange-400 to-red-500 text-white rounded-full text-sm">85% satisfaction increase</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 5 -->
+                    <div class="skill-card card rounded-2xl p-6 fade-in" onclick="toggleSkill(4)">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500">
+                                <i class="fas fa-bolt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Automation & No-Code Tools</h3>
+                        </div>
+                        <div id="skill-4" class="skill-details hidden">
+                            <p class="text-gray-300 mb-3">Integrated WhatsApp follow-ups using WIX + automation pipelines for CRM and eComm.</p>
+                            <span class="px-3 py-1 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-full text-sm">95% efficiency</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- Certifications Section with Images -->
+<!-- Certifications Horizontal Scroll -->
+<section id="certifications" class="relative z-10 py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12 fade-in">
+      <h2 class="text-5xl font-bold mb-6 bg-gradient-to-r from-pink-400 to-purple-500 bg-clip-text text-transparent">Certifications</h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-purple-500 mx-auto rounded-full"></div>
+    </div>
+
+    <div class="overflow-x-auto scrollbar-thin scrollbar-thumb-cyan-500 scrollbar-track-transparent">
+      <div class="flex gap-6 min-w-max px-2">
+          <!-- Certificate Card with Tilt and Glow -->
+          <div data-tilt class="min-w-[280px] h-44 rounded-xl overflow-hidden border border-pink-400/30 shadow-[0_0_20px_rgba(255,0,150,0.2)] hover:shadow-pink-500 transition-all duration-500">
+            <img src="c1.JPG" alt="Cert 1" class="w-full h-full object-cover" />
+          </div>
+
+          <div data-tilt class="min-w-[280px] h-44 rounded-xl overflow-hidden border border-cyan-400/30 shadow-[0_0_20px_rgba(0,255,255,0.2)] hover:shadow-cyan-500 transition-all duration-500">
+            <img src="2.JPG" alt="Cert 2" class="w-full h-full object-cover" />
+          </div>
+
+          <div data-tilt class="min-w-[280px] h-44 rounded-xl overflow-hidden border border-purple-400/30 shadow-[0_0_20px_rgba(150,100,255,0.2)] hover:shadow-purple-500 transition-all duration-500">
+            <img src="3.JPG" alt="Cert 3" class="w-full h-full object-cover" />
+          </div>
+       
+           <div data-tilt class="min-w-[280px] h-44 rounded-xl overflow-hidden border border-purple-400/30 shadow-[0_0_20px_rgba(150,100,255,0.2)] hover:shadow-purple-500 transition-all duration-500">
+            <img src="4.JPG" alt="Cert 3" class="w-full h-full object-cover" />
+          </div>
+
+          <div data-tilt class="min-w-[280px] h-44 rounded-xl overflow-hidden border border-purple-400/30 shadow-[0_0_20px_rgba(150,100,255,0.2)] hover:shadow-purple-500 transition-all duration-500">
+            <img src="5.JPG" alt="Cert 3" class="w-full h-full object-cover" />
+          </div>
+
+          <div data-tilt class="min-w-[280px] h-44 rounded-xl overflow-hidden border border-purple-400/30 shadow-[0_0_20px_rgba(150,100,255,0.2)] hover:shadow-purple-500 transition-all duration-500">
+            <img src="6.JPG" alt="Cert 3" class="w-full h-full object-cover" />
+          </div>
+
+          <div data-tilt class="min-w-[280px] h-44 rounded-xl overflow-hidden border border-purple-400/30 shadow-[0_0_20px_rgba(150,100,255,0.2)] hover:shadow-purple-500 transition-all duration-500">
+            <img src="7.JPG" alt="Cert 3" class="w-full h-full object-cover" />
+          </div>
+
+          <div data-tilt class="min-w-[280px] h-44 rounded-xl overflow-hidden border border-purple-400/30 shadow-[0_0_20px_rgba(150,100,255,0.2)] hover:shadow-purple-500 transition-all duration-500">
+            <img src="8.JPG" alt="Cert 3" class="w-full h-full object-cover" />
+          </div>
+
+          <div data-tilt class="min-w-[280px] h-44 rounded-xl overflow-hidden border border-purple-400/30 shadow-[0_0_20px_rgba(150,100,255,0.2)] hover:shadow-purple-500 transition-all duration-500">
+            <img src="9.PNG" alt="Cert 3" class="w-full h-full object-cover" />
+          </div>
+
+          <div data-tilt class="min-w-[280px] h-44 rounded-xl overflow-hidden border border-purple-400/30 shadow-[0_0_20px_rgba(150,100,255,0.2)] hover:shadow-purple-500 transition-all duration-500">
+            <img src="10.PNG" alt="Cert 3" class="w-full h-full object-cover" />
+          </div>
+        <!-- Add 8 more certs below similarly -->
+      </div>
+    </div>
+  </div>
+</section>
+
+ <!-- Education Section with Hover Effect -->
+<section id="education" class="relative z-10 py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 fade-in">
+      <h2 class="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-cyan-500 bg-clip-text text-transparent">Education</h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-cyan-500 mx-auto rounded-full"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <!-- College Card -->
+      <div class="card hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-500/10 transition-all duration-300 rounded-2xl p-6 fade-in cursor-pointer">
+        <h3 class="text-xl font-bold text-white mb-2">🎓 B.Tech in Computer Science(Cyber Security IOT BCT)</h3>
+        <p class="text-cyan-400 text-sm mb-1">Maharaja Vijaya Gajapathi Raju College of Engineering (2023 – 2027)</p>
+        <p class="text-gray-300">Focused on CyberSecurity, full-stack development, IOT and BCT.</p>
+      </div>
+
+      <!-- Intermediate Card -->
+      <div class="card hover:border-purple-400 hover:shadow-lg hover:shadow-purple-500/10 transition-all duration-300 rounded-2xl p-6 fade-in cursor-pointer">
+        <h3 class="text-xl font-bold text-white mb-2">📘 Class 1-12</h3>
+        <p class="text-purple-400 text-sm mb-1">Kendriya Vidyalaya Waltair (2011 – 2023)</p>
+        <p class="text-gray-300">Built strong foundations in mathematics, physics, and computing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Blog Section -->
+    <section id="blog" class="relative z-10 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-bold mb-6 bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">🧩 My Roles & Realms</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card rounded-2xl p-6 hover:border-yellow-400/50 transition-all duration-300 group cursor-pointer fade-in">
+                    <div class="text-yellow-400 text-sm mb-2">Oct 2024</div>
+                    <h3 class="text-xl font-bold mb-3 text-white group-hover:text-yellow-400 transition-colors">🧠Role: Chief Product Officer & AI Technologist</h3>
+                    <p class="text-gray-300 mb-4 leading-relaxed">I lead the design and development of intelligent systems — from AI-integrated CRMs to automation pipelines — shaping how businesses interact with users through machine learning, natural language, and adaptive design</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-400 text-sm">5 min read</span>
+                        <i class="fas fa-arrow-right text-yellow-400 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <div class="card rounded-2xl p-6 hover:border-yellow-400/50 transition-all duration-300 group cursor-pointer fade-in">
+                    <div class="text-yellow-400 text-sm mb-2">Aug 2025</div>
+                    <h3 class="text-xl font-bold mb-3 text-white group-hover:text-yellow-400 transition-colors">👕 Co-Founder & Creative Technologist @ Elyqra Muse</h3>
+                    <p class="text-gray-300 mb-4 leading-relaxed">Elyqra Muse is more than fashion — it’s digital-first storytelling. I design immersive brand experiences, blending fashion, UI motion, and tech aesthetics into every user interaction.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-400 text-sm">8 min read</span>
+                        <i class="fas fa-arrow-right text-yellow-400 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <div class="card rounded-2xl p-6 hover:border-yellow-400/50 transition-all duration-300 group cursor-pointer fade-in">
+                    <div class="text-yellow-400 text-sm mb-2">April 2024</div>
+                    <h3 class="text-xl font-bold mb-3 text-white group-hover:text-yellow-400 transition-colors">🌐 Digital Experience Curator</h3>
+                    <p class="text-gray-300 mb-4 leading-relaxed">I don’t just build websites — I craft experiences. From micro-interactions to motion design, I create digital environments that feel alive, intuitive, and story-driven</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-400 text-sm">12 min read</span>
+                        <i class="fas fa-arrow-right text-yellow-400 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Contact Info Section -->
+<section id="contact-info" class="relative z-10 py-12 px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-10 fade-in">
+      <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Contact Info</h2>
+      <p class="text-gray-400">Feel free to reach out directly via email or phone.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 fade-in">
+      <div class="card p-6 rounded-2xl text-center hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-500/10 transition-all duration-300">
+        <i class="fas fa-envelope text-3xl text-cyan-400 mb-3"></i>
+        <h3 class="text-xl font-semibold text-white mb-1">Email</h3>
+        <p class="text-gray-300">yaswanthtekpudi@gmail.com</p>
+      </div>
+
+      <div class="card p-6 rounded-2xl text-center hover:border-purple-400 hover:shadow-lg hover:shadow-purple-500/10 transition-all duration-300">
+        <i class="fas fa-phone-alt text-3xl text-purple-400 mb-3"></i>
+        <h3 class="text-xl font-semibold text-white mb-1">Phone</h3>
+        <p class="text-gray-300">+919059763281</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative z-10 py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-bold mb-6 bg-gradient-to-r from-pink-400 to-red-500 bg-clip-text text-transparent">Let's Connect</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-red-500 mx-auto rounded-full"></div>
+                <p class="text-gray-400 mt-4">Ready to build the future together?</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8 fade-in">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6 text-white">Get In Touch</h3>
+                        <p class="text-gray-300 leading-relaxed mb-8">
+                            Whether you're looking to collaborate on cutting-edge AI projects, need consultation on ethical technology implementation, or want to discuss the future of digital experiences, I'd love to hear from you.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <a href="https://in.linkedin.com/in/yaswanth-tekupudi-503a892bb" target="_blank" class="border border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 flex-1 bg-transparent px-4 py-3 rounded transition-colors text-center">
+    <i class="fab fa-linkedin mr-2"></i>
+    LinkedIn
+</a>
+
+                        <a href="https://github.com/Yash-kali/Yash" target="_blank" class="border border-purple-400 text-purple-400 hover:bg-purple-400/10 flex-1 bg-transparent px-4 py-3 rounded transition-colors text-center">
+    <i class="fab fa-github mr-2"></i>
+    GitHub
+</a>
+
+<a href="https://www.instagram.com/sk_y_ler_" target="_blank" class="border border-pink-400 text-pink-400 hover:bg-pink-400/10 flex-1 bg-transparent px-4 py-3 rounded transition-colors text-center">
+    <i class="fab fa-instagram mr-2"></i>
+    Instagram
+</a>
+
+
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <div class="card rounded-2xl p-6">
+                        <form class="space-y-6" onsubmit="handleSubmit(event)">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                                    <input type="text" class="w-full bg-black/50 border border-gray-600 text-white focus:border-cyan-400 px-3 py-2 rounded transition-colors" placeholder="Your name" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                                    <input type="email" class="w-full bg-black/50 border border-gray-600 text-white focus:border-cyan-400 px-3 py-2 rounded transition-colors" placeholder="your@email.com" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+                                <input type="text" class="w-full bg-black/50 border border-gray-600 text-white focus:border-cyan-400 px-3 py-2 rounded transition-colors" placeholder="Project collaboration" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                                <textarea class="w-full bg-black/50 border border-gray-600 text-white focus:border-cyan-400 px-3 py-2 rounded transition-colors min-h-[120px]" placeholder="Tell me about your project..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-gradient-to-r from-pink-500 to-red-600 hover:from-pink-600 hover:to-red-700 text-white border-0 px-4 py-3 rounded transition-all">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-12 px-6 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-400">
+                © 2025 YaswanthTekupudi. Crafted with AI-augmented creativity and ethical innovation.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Skill toggle function
+        function toggleSkill(index) {
+            const skillDetails = document.getElementById(`skill-${index}`);
+            const skillCard = skillDetails.parentElement;
+            
+            // Close all other skills
+            document.querySelectorAll('.skill-details').forEach((detail, i) => {
+                if (i !== index) {
+                    detail.classList.add('hidden');
+                    detail.parentElement.classList.remove('active');
+                }
+            });
+            
+            // Toggle current skill
+            skillDetails.classList.toggle('hidden');
+            skillCard.classList.toggle('active');
+        }
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! I\'ll get back to you soon.');
+            event.target.reset();
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Typing animation for terminal
+        document.addEventListener('DOMContentLoaded', () => {
+            const terminalLines = document.querySelectorAll('.font-mono .space-y-1 div');
+            terminalLines.forEach((line, index) => {
+                setTimeout(() => {
+                    line.style.opacity = '1';
+                    line.style.animation = 'typing 2s steps(40, end)';
+                }, index * 1000);
+            });
+        });
+
+        // Parallax effect for background elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelectorAll('.animate-pulse');
+            const speed = 0.5;
+
+            parallax.forEach(element => {
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+    </script>
+</body>
+<!-- 🔒 FIXED LAYOUT ABOUT SECTION -->
+<section class="w-[1200px] mx-auto py-20 px-10">
+  <h1 class="text-5xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+    Hey, I'm Yashwanth 👋
+  </h1>
+  <p class="text-xl leading-relaxed mb-10 max-w-4xl">
+    A passionate creative working at <span class="text-purple-400 font-semibold">Netmaxin</span>, and the founder of the clothing brand <span class="text-pink-400 font-semibold">Elyqra Muse</span>.<br />
+    I build tech-infused experiences and physical-digital integrations — from AI apps to magnetic biometric locks. My mission? Make technology feel like art.
+  </p>
+  <div class="flex gap-6">
+    <img src="IMG_1549.JPG" class="w-[300px] h-[200px] object-cover rounded-xl shadow-lg" />
+    <img src="Picsart_25-08-03_18-39-21-267.jpg" class="w-[300px] h-[200px] object-cover rounded-xl shadow-lg" />
+    <img src="IMG_3127.JPG" class="w-[300px] h-[200px] object-cover rounded-xl shadow-lg" />
+  </div>
+</section>
+
+<!-- 🔒 FIXED LAYOUT CERTIFICATES SECTION -->
+<section class="w-[1200px] mx-auto py-20 px-10">
+  <h2 class="text-4xl font-bold mb-8 text-center bg-gradient-to-r from-pink-400 to-purple-500 bg-clip-text text-transparent">
+    Certifications
+  </h2>
+  <div class="overflow-x-auto scrollbar-thin" style="overflow-y: hidden;">
+    <div class="flex flex-row gap-6 min-w-max px-2" style="flex-wrap: nowrap;">
+      <div data-tilt onclick="openModal('cert1.jpg')" class="w-[280px] h-[180px] shrink-0 rounded-xl overflow-hidden border border-pink-400/30 hover:shadow-pink-500 transition-all duration-500 cursor-pointer">
+        <img src="c1.JPG" alt="Cert 1" class="w-full h-full object-cover" />
+      </div>
+      <div data-tilt onclick="openModal('cert2.jpg')" class="w-[280px] h-[180px] shrink-0 rounded-xl overflow-hidden border border-cyan-400/30 hover:shadow-cyan-500 transition-all duration-500 cursor-pointer">
+        <img src="2.JPG" alt="Cert 2" class="w-full h-full object-cover" />
+      </div>
+      <div data-tilt onclick="openModal('cert3.jpg')" class="w-[280px] h-[180px] shrink-0 rounded-xl overflow-hidden border border-purple-400/30 hover:shadow-purple-500 transition-all duration-500 cursor-pointer">
+        <img src="3.JPG" alt="Cert 3" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🪟 MODAL SCRIPT -->
+<div id="modal" class="modal fixed inset-0 bg-black/80 items-center justify-center z-50 p-6 hidden">
+  <span onclick="closeModal()" class="absolute top-6 right-6 text-white text-3xl cursor-pointer">&times;</span>
+  <img id="modalImg" src="" alt="Certificate Preview" class="max-w-full max-h-full rounded-xl border-4 border-white shadow-xl">
+</div>
+
+<script>
+  function openModal(imgSrc) {
+    document.getElementById('modalImg').src = imgSrc;
+    document.getElementById('modal').classList.remove('hidden');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.add('hidden');
+  }
+</script>
+
+</html>
